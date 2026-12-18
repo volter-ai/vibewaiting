@@ -29,9 +29,7 @@ jobs:
         env:
           CHROME_WEB_STORE_EXTENSION_ID: ${{ vars.CHROME_WEB_STORE_EXTENSION_ID }}
         run: npm run verify:store-identity -- --expected "$CHROME_WEB_STORE_EXTENSION_ID"
-      - run: npm run verify:store-assets
-      - run: npm audit --audit-level=moderate
-      - run: npm run build
+      - run: npm run check
       - run: npm run package:release
       - name: Attest public release artifacts
         if: github.event.repository.visibility == 'public'
